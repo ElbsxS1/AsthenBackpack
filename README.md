@@ -14,7 +14,7 @@ Mochila permanente para o servidor Asthen (Paper 26.3, Java 25). Plugin separado
 ## Instalação
 1. Coloque `AsthenBackpack-1.0.0.jar` em `plugins/`.
 2. Pare o servidor, edite `plugins/AsthenBackpack/config.yml` (veja a seção `backpack`) e ligue de novo.
-3. Visual: no `config.yml`, `backpack.pack.enabled: true`, `url` com o link do `AsthenBackpack-Pack.zip` e `sha1` com o valor de `AsthenBackpack-Pack.zip.sha1`.
+3. Visual: no `config.yml`, `backpack.pack.enabled: true`, `url` com o link do `AsthenEssentials-Pack.zip` e `sha1` com o valor de `AsthenEssentials-Pack.zip.sha1`.
 4. Bedrock: copie `resourcepack/dist/EnderBackpack-Bedrock.mcpack` para `Geyser/packs` e `resourcepack/dist/geyser/asthenessentials_backpack.json` para `Geyser/custom_mappings`. Para a mochila nas costas no Bedrock, instale a extensão GeyserDisplayEntity. **Não testado em servidor.**
 
 ## Testes
