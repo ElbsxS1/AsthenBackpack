@@ -58,6 +58,11 @@ public final class Backpacks {
         JsonFile.save(file, root);
     }
 
+    /** Every account that has a backpack (for the admin list). */
+    public synchronized java.util.List<UUID> owners() {
+        return java.util.List.copyOf(entries.keySet());
+    }
+
     public synchronized boolean owns(UUID id) {
         return entries.containsKey(id);
     }

@@ -99,7 +99,10 @@ final class BackpackService implements Listener {
      * would overwrite the real contents).
      */
     Inventory live(Player p) {
-        UUID id = p.getUniqueId();
+        return live(p.getUniqueId());
+    }
+
+    Inventory live(UUID id) {
         if (!store.owns(id)) return null;
         Inventory inv = open.get(id);
         if (inv == null) {
@@ -116,12 +119,16 @@ final class BackpackService implements Listener {
                 }
             } catch (RuntimeException e) {
                 // unreadable data: do NOT open an empty backpack (the next save would overwrite the real contents)
-                plugin.getLogger().severe("Mochila de " + p.getName() + " ilegível, não foi aberta: " + e);
+                plugin.getLogger().severe("Mochila de " + id + " ilegível, não foi aberta: " + e);
                 return null;
             }
             open.put(id, inv);
         }
         return inv;
+    }
+
+    java.util.List<UUID> owners() {
+        return store.owners();
     }
 
     int sizeOf(UUID id) {

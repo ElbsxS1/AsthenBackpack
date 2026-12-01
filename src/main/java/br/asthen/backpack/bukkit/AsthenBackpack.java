@@ -53,6 +53,21 @@ public final class AsthenBackpack extends JavaPlugin implements CommandExecutor,
         return backpacks;
     }
 
+    /** Admin API, called by AsthenEssentials's admin panel through reflection. */
+    public java.util.List<UUID> owners() {
+        return backpacks.owners();
+    }
+
+    /** The live backpack of this account (created from disk when nobody has it open), or null if it has none. */
+    public org.bukkit.inventory.Inventory liveInventory(UUID id) {
+        return backpacks.live(id);
+    }
+
+    /** Saves what is in the live backpack of this account right now. */
+    public void saveNow(UUID id) {
+        backpacks.persist(id);
+    }
+
     /** Used by DiscordKitBridge (through reflection): grants the backpack. Returns "GRANTED" or "ALREADY_OWNED". */
     public String grantBackpack(UUID id) {
         return backpacks.grant(id).name();
