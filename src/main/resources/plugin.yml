@@ -1,0 +1,19 @@
+name: AsthenBackpack
+version: '${project.version}'
+main: br.asthen.backpack.bukkit.AsthenBackpack
+api-version: '26.3'
+description: Mochila permanente - item fixo, mochila nas costas e pacote de texturas.
+authors: [ElbsxS1]
+softdepend: [floodgate]
+
+commands:
+  mochila:
+    description: Abre a sua Mochila (admin - /mochila conceder <jogador>).
+    usage: /mochila
+    permission: asthenbackpack.use
+
+permissions:
+  asthenbackpack.use:
+    default: true
+  asthenbackpack.admin:
+    default: op
