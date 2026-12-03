@@ -14,11 +14,11 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.UUID;
 
-/** Mochila permanente: um item fixo por jogador, a mochila nas costas e o pacote de texturas. */
+/** Mochila permanente: um item fixo por jogador, o ícone e o pacote de texturas. */
 public final class AsthenBackpack extends JavaPlugin implements CommandExecutor, TabCompleter {
     private BackpackItem backpackItem;
     private BackpackService backpacks;
-    private BackpackBack backpackBack;
+    private BackpackPack backpackPack;
 
     @Override
     public void onEnable() {
@@ -26,22 +26,20 @@ public final class AsthenBackpack extends JavaPlugin implements CommandExecutor,
         Path data = getDataFolder().toPath();
         backpackItem = new BackpackItem(this);
         backpacks = new BackpackService(this, new Backpacks(data.resolve("backpacks.json")));
-        backpackBack = new BackpackBack(this);
+        backpackPack = new BackpackPack(this);
         getServer().getPluginManager().registerEvents(backpacks, this);
         getServer().getPluginManager().registerEvents(new BackpackItemListener(this, backpackItem), this);
-        getServer().getPluginManager().registerEvents(backpackBack, this);
-        backpackBack.start();
+        getServer().getPluginManager().registerEvents(backpackPack, this);
         var cmd = getCommand("mochila");
         if (cmd != null) {
             cmd.setExecutor(this);
             cmd.setTabCompleter(this);
         }
-        getLogger().info("AsthenBackpack ativo. Pacote de texturas: " + (backpackBack.packEnabled() ? "ligado" : "desligado"));
+        getLogger().info("AsthenBackpack ativo. Pacote de texturas: " + (backpackPack.packEnabled() ? "ligado" : "desligado"));
     }
 
     @Override
     public void onDisable() {
-        if (backpackBack != null) backpackBack.stop();
         if (backpacks != null) backpacks.shutdown();
     }
 

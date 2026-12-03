@@ -18,6 +18,7 @@ import java.util.List;
  * stops it from being dropped, stored, traded or placed.
  */
 final class BackpackItem {
+    static final org.bukkit.NamespacedKey MODEL = new org.bukkit.NamespacedKey("asthenessentials", "backpack");
     private final AsthenBackpack plugin;
     private final NamespacedKey key;
 
@@ -40,7 +41,7 @@ final class BackpackItem {
         if (it.getType() != material()) return true;
         var meta = it.getItemMeta();
         var current = meta.hasItemModel() ? meta.getItemModel() : null;
-        return !java.util.Objects.equals(current, packEnabled() ? BackpackBack.MODEL : null);
+        return !java.util.Objects.equals(current, packEnabled() ? MODEL : null);
     }
 
     ItemStack create() {
@@ -52,7 +53,7 @@ final class BackpackItem {
                 Component.text("Fica com você: não cai ao morrer e não se perde.", NamedTextColor.DARK_GRAY)
                         .decoration(TextDecoration.ITALIC, false)));
         meta.setMaxStackSize(1);
-        if (packEnabled()) meta.setItemModel(BackpackBack.MODEL);
+        if (packEnabled()) meta.setItemModel(MODEL);
         meta.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
         it.setItemMeta(meta);
         return it;

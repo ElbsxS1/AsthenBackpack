@@ -2,7 +2,7 @@ name: AsthenBackpack
 version: '${project.version}'
 main: br.asthen.backpack.bukkit.AsthenBackpack
 api-version: '26.3'
-description: Mochila permanente - item fixo, mochila nas costas e pacote de texturas.
+description: Mochila permanente - item fixo com ícone próprio.
 authors: [ElbsxS1]
 softdepend: [floodgate]
 
